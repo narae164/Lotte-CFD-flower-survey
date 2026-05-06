@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>화환업체 평가 설문</title>
+<style>
+  :root, [data-theme="light"] {
+    --color-bg: #f7f6f2;
+    --color-surface: #f9f8f5;
+    --color-surface-2: #ffffff;
+    --color-surface-offset: #f0ede8;
+    --color-border: #d4d1ca;
+    --color-divider: #dcd9d5;
+    --color-text: #28251d;
+    --color-text-muted: #7a7974;
+    --color-text-faint: #bab9b4;
+    --color-primary: #01696f;
+    --color-primary-hover: #0c4e54;
+    --color-primary-highlight: #cedcd8;
+    --color-success: #437a22;
+    --color-success-highlight: #d4dfcc;
+    --color-error: #a12c7b;
+    --color-warning: #964219;
+    --color-shadow: 0 4px 16px rgba(40,37,29,0.09);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+    --font-body: 'Noto Sans KR', sans-serif;
+    --transition: 180ms cubic-bezier(0.16,1,0.3,1);
+  }
+  [data-theme="dark"] {
+    --color-bg: #171614;
+    --color-surface: #1c1b19;
+    --color-surface-2: #222120;
+    --color-surface-offset: #1d1c1a;
+    --color-border: #393836;
+    --color-divider: #262523;
+    --color-text: #cdccca;
+    --color-text-muted: #797876;
+    --color-text-faint: #5a5957;
+    --color-primary: #4f98a3;
+    --color-primary-hover: #227f8b;
+    --color-primary-highlight: #313b3b;
+    --color-success: #6daa45;
+    --color-success-highlight: #3a4435;
+    --color-error: #d163a7;
+    --color-warning: #bb653b;
+    --color-shadow: 0 4px 16px rgba(0,0,0,0.35);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: none; scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100dvh;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* ─── Layout ─── */
+  .page-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+
+  /* ─── Header ─── */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-primary);
+  }
+  .logo svg { flex-shrink: 0; }
+  .theme-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-muted);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition), color var(--transition);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .theme-btn:hover { background: var(--color-surface-offset); color: var(--color-text); }
+
+  /* ─── Progress ─── */
+  .progress-bar-wrap {
+    height: 4px;
+    background: var(--color-surface-offset);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+    width: 0%;
+  }
+
+  /* ─── Step label ─── */
+  .step-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  /* ─── Card ─── */
+  .card {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 28px 24px;
+    box-shadow: var(--color-shadow);
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--color-text);
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* ─── Form elements ─── */
+  label.field-label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+  }
+  input[type="text"], select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 14.5px;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  input[type="text"]:focus, select:focus, textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-highlight);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  .field-group { margin-bottom: 18px; }
+  .field-group:last-child { margin-bottom: 0; }
+
+  /* ─── Company checkbox list ─── */
+  .company-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .company-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+    user-select: none;
+  }
+  .company-item:hover { background: var(--color-surface-offset); border-color: var(--color-primary); }
+  .company-item input[type="checkbox"] { display: none; }
+  .company-item.selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-highlight);
+  }
+  .company-check {
+    width: 22px; height: 22px;
+    border: 2px solid var(--color-border);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition);
+    background: var(--color-surface);
+  }
+  .company-item.selected .company-check {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .company-check svg { display: none; }
+  .company-item.selected .company-check svg { display: block; }
+  .company-name { font-size: 14.5px; font-weight: 500; }
+  .company-region {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--color-text-muted);
+    background: var(--color-surface-offset);
+    border-radius: 20px;
+    padding: 2px 10px;
+  }
+
+  /* ─── Star rating ─── */
+  .star-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .star {
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--color-text-faint);
+    transition: color var(--transition), transform var(--transition);
+    line-height: 1;
+    user-select: none;
+  }
+  .star.active { color: #e8a500; }
+  .star:hover { transform: scale(1.18); }
+  .star-label {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    margin-top: 5px;
+  }
+
+  /* ─── Radio group ─── */
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .radio-chip {
+    padding: 7px 16px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 99px;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all var(--transition);
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    user-select: none;
+  }
+  .radio-chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
+  .radio-chip.selected {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ─── Eval section per vendor ─── */
+  .vendor-eval-block {
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 14px;
+    background: var(--color-surface);
+  }
+  .vendor-eval-block:last-child { margin-bottom: 0; }
+  .vendor-eval-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vendor-eval-title span.badge {
+    background: var(--color-primary-highlight);
+    color: var(--color-primary);
+    border-radius: 99px;
+    padding: 1px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ─── Buttons ─── */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    justify-content: flex-end;
+  }
+  .btn {
+    padding: 11px 28px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition);
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(1,105,111,0.25); }
+  .btn-primary:active { transform: none; }
+  .btn-secondary {
+    background: var(--color-surface-offset);
+    color: var(--color-text);
+    border: 1.5px solid var(--color-border);
+  }
+  .btn-secondary:hover { background: var(--color-divider); }
+
+  /* ─── Step sections ─── */
+  .step { display: none; }
+  .step.active { display: block; }
+
+  /* ─── Notice ─── */
+  .notice {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    background: var(--color-surface-offset);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-top: 12px;
+    border-left: 3px solid var(--color-primary);
+  }
+
+  /* ─── Complete screen ─── */
+  .complete-wrap {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .complete-icon {
+    width: 72px; height: 72px;
+    background: var(--color-success-highlight);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+  }
+  .complete-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--color-text);
+  }
+  .complete-desc { color: var(--color-text-muted); font-size: 14.5px; line-height: 1.7; }
+
+  /* ─── Result preview ─── */
+  .result-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-top: 20px;
+    text-align: left;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+  }
+  .result-box strong { color: var(--color-text); }
+
+  /* ─── Divider ─── */
+  hr { border: none; border-top: 1px solid var(--color-divider); margin: 20px 0; }
+
+  /* ─── Validation error ─── */
+  .err-msg {
+    color: var(--color-error);
+    font-size: 12.5px;
+    margin-top: 5px;
+    display: none;
+  }
+  .err-msg.show { display: block; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 480px) {
+    .card { padding: 20px 16px 18px; }
+    .page-wrap { padding: 20px 10px 80px; }
+    .btn-row { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+  }
+
+  /* ─── Eval category ─── */
+  .eval-category {
+    margin-bottom: 20px;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .eval-cat-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: var(--color-primary-highlight);
+    padding: 8px 16px;
+    letter-spacing: 0.04em;
+  }
+  .eval-items {
+    padding: 16px 16px 4px;
+  }
+
+
+  /* ─── Background Notice ─── */
+  .background-notice {
+    display: flex;
+    gap: 14px;
+    background: linear-gradient(135deg, var(--color-primary-highlight) 0%, var(--color-surface-offset) 100%);
+    border: 1.5px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: 20px 20px 18px;
+    margin-bottom: 8px;
+  }
+  .bg-notice-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .bg-notice-body {
+    flex: 1;
+  }
+  .bg-notice-body p {
+    font-size: 13.5px;
+    color: var(--color-text);
+    line-height: 1.75;
+    max-width: 100%;
+  }
+  .bg-notice-body strong {
+    color: var(--color-primary);
+  }
+  .bg-notice-divider {
+    height: 1px;
+    background: var(--color-primary);
+    opacity: 0.2;
+    margin: 12px 0;
+  }
+  .bg-notice-point {
+    font-size: 14px !important;
+    color: var(--color-text) !important;
+    font-weight: 500;
+  }
+  .bg-notice-point strong {
+    color: var(--color-primary-hover) !important;
+  }
+  [data-theme="dark"] .background-notice {
+    background: linear-gradient(135deg, rgba(79,152,163,0.12) 0%, var(--color-surface-offset) 100%);
+  }
+
+  /* ─── Counter ─── */
+  .counter-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 6px;
+    width: fit-content;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .counter-btn {
+    width: 44px;
+    height: 44px;
+    background: var(--color-surface-offset);
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--color-text-muted);
+    transition: background var(--transition), color var(--transition);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .counter-btn:hover { background: var(--color-divider); color: var(--color-text); }
+  .counter-btn:active { background: var(--color-border); }
+  .counter-display {
+    min-width: 52px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    padding: 0 8px;
+    transition: color var(--transition);
+  }
+  .counter-unit {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    padding-right: 14px;
+  }
+  .counter-hint {
+    font-size: 12px;
+    color: var(--color-text-faint);
+    margin-top: 6px;
+  }
+
+</style>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=479"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+      <circle cx="13" cy="13" r="12" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 13c1.5-3 4-5 5-5s3.5 2 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="13" cy="15" r="2.5" fill="currentColor"/>
+    </svg>
+    화환업체 연간 평가
+  </div>
+  <button class="theme-btn" id="themeToggle" aria-label="테마 변경">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</header>
+
+<div class="page-wrap">
+
+  <!-- Progress -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- ── STEP 1: 기본 정보 ── -->
+  <div class="step active" id="step1">
+    <div class="step-label">Step 1 / 4 · 기본 정보</div>
+    <div class="card">
+      <div class="card-title">담당자 기본 정보</div>
+      <div class="card-desc">소속 계열사 및 담당자 정보를 입력해 주세요.</div>
+
+      <div class="field-group">
+        <label class="field-label" for="company">계열사 명 *</label>
+        <input type="text" id="company" placeholder="예: 건설, 이노베이트">
+        <div class="err-msg" id="err-company">계열사를 선택해 주세요.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="dept">부서명 *</label>
+        <input type="text" id="dept" placeholder="예: 총무팀, 경영지원팀">
+        <div class="err-msg" id="err-dept">부서명을 입력해 주세요.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="name">담당자 성명 *</label>
+        <input type="text" id="name" placeholder="홍길동">
+        <div class="err-msg" id="err-name">담당자 성명을 입력해 주세요.</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goStep(2)">다음 단계 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 2: 이용 업체 선택 ── -->
+  <div class="step" id="step2">
+    <div class="step-label">Step 2 / 4 · 이용 업체 선택</div>
+    <div class="card">
+      <div class="card-title">이용 중인 화환업체를 선택하세요</div>
+      <div class="card-desc">현재 계열사에서 이용 중인 업체를 모두 선택해 주세요. (복수 선택 가능, 최대 3개)</div>
+
+      <div class="company-list" id="companyList">
+        <label class="company-item" data-id="1">
+          <input type="checkbox" value="1">
+          <div class="company-check">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 6.5L5.5 10L11 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="company-name">🌸 행운화원</span>
+        </label>
+        <label class="company-item" data-id="2">
+          <input type="checkbox" value="2">
+          <div class="company-check">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 6.5L5.5 10L11 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="company-name">🌺 애드꽃방</span>
+        </label>
+        <label class="company-item" data-id="3">
+          <input type="checkbox" value="3">
+          <div class="company-check">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 6.5L5.5 10L11 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="company-name">🌷 베로니카화원</span>
+        </label>
+        <label class="company-item" data-id="4">
+          <input type="checkbox" value="4">
+          <div class="company-check">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 6.5L5.5 10L11 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="company-name">🌻 에이스플라워</span>
+        </label>
+        <label class="company-item" data-id="5">
+          <input type="checkbox" value="5">
+          <div class="company-check">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 6.5L5.5 10L11 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="company-name">🌼 대명꽃농원조경</span>
+        </label>
+      </div>
+
+      <div class="err-msg" id="err-vendor" style="margin-top:12px;">최소 1개 이상 선택해 주세요.</div>
+      <div class="notice">✅ 선택한 업체에 대해서만 다음 단계에서 평가를 진행합니다.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goStep(1)">← 이전</button>
+        <button class="btn btn-primary" onclick="goStep(3)">평가하기 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 3: 업체별 평가 ── -->
+  <div class="step" id="step3">
+    <div class="step-label">Step 3 / 4 · 업체별 평가</div>
+    <div class="card">
+      <div class="card-title">선택 업체 만족도 평가</div>
+      <div class="card-desc">선택하신 각 화환업체에 대해 항목별로 평가해 주세요.</div>
+      <div id="evalBlocks"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goStep(2)">← 이전</button>
+        <button class="btn btn-primary" onclick="goStep(4)">다음 단계 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 4: 다음 연도 운영 방향 ── -->
+  <div class="step" id="step4">
+    <div class="step-label">Step 4 / 4 · 운영 방향</div>
+    <div class="card">
+      <div class="card-title">🗓️ 다음 연도 운영 방향</div>
+      <div class="background-notice">
+        <div class="bg-notice-icon">📋</div>
+        <div class="bg-notice-body">
+          <p>그룹 CFD 화환류는 <strong>'12년 최초 입찰 시행</strong> 후 4개 업체를 사용하였고,<br>
+          <strong>'14년 두 번째 입찰</strong>을 통해 현재의 <strong>5개 업체 구성</strong>이 완성되었습니다.<br>
+          이후 <strong>'26년 금년까지 단가와 업체 구성의 변화 없이</strong> 연장이 진행 중입니다.</p>
+          <div class="bg-notice-divider"></div>
+          <p class="bg-notice-point">12년 동안 변동 없는 현재 구조에 대해<br>
+          <strong>단가와 서비스가 최적인지 점검</strong>하고,<br>
+          <strong>리뉴얼(신규 입찰)이 필요한지</strong> 의견을 청취하고자 합니다.</p>
+        </div>
+      </div>
+      <div class="card-desc" style="margin-top:20px;">아래 항목을 선택하여 의견을 남겨 주세요.</div>
+
+      <div class="field-group">
+        <label class="field-label">① 타사(거래처 등)에서 받은 화환과 비교했을 때, 그룹 지정 업체의 품질은 어떻다고 느끼시나요?</label>
+        <div class="radio-group" id="qualityCompareRadio">
+          <div class="radio-chip" data-val="우수" onclick="selectRadio(this,'qualityCompareRadio')">😊 더 좋다</div>
+          <div class="radio-chip" data-val="비슷" onclick="selectRadio(this,'qualityCompareRadio')">😐 비슷하다</div>
+          <div class="radio-chip" data-val="낮음" onclick="selectRadio(this,'qualityCompareRadio')">😟 더 낮다</div>
+          <div class="radio-chip" data-val="모름" onclick="selectRadio(this,'qualityCompareRadio')">🤷 비교 어려움</div>
+        </div>
+        <div class="err-msg" id="err-qualityCompare">선택해 주세요.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">② 현재 5개 업체가 12년 이상 장기 계약 중입니다. 신규 입찰이 필요하다고 생각하시나요?</label>
+        <div class="radio-group" id="bidRadio">
+          <div class="radio-chip" data-val="필요" onclick="selectRadio(this,'bidRadio')">🏁 필요하다</div>
+          <div class="radio-chip" data-val="불필요" onclick="selectRadio(this,'bidRadio')">➖ 불필요하다</div>
+          <div class="radio-chip" data-val="미정" onclick="selectRadio(this,'bidRadio')">❓ 잘 모르겠다</div>
+        </div>
+        <div class="err-msg" id="err-bid">선택해 주세요.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">③ 현재 화환 단가 수준은 어떻게 생각하시나요?</label>
+        <div class="radio-group" id="priceRadio">
+          <div class="radio-chip" data-val="적정" onclick="selectRadio(this,'priceRadio')">💚 적정하다</div>
+          <div class="radio-chip" data-val="다소높음" onclick="selectRadio(this,'priceRadio')">🔼 다소 높다</div>
+          <div class="radio-chip" data-val="높음" onclick="selectRadio(this,'priceRadio')">❌ 높다 (인하 필요)</div>
+          <div class="radio-chip" data-val="낮음" onclick="selectRadio(this,'priceRadio')">⬇️ 낮다 (품질 우려)</div>
+        </div>
+        <div class="err-msg" id="err-price">선택해 주세요.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">④ 입찰 시 포함을 추천하고 싶은 업체가 있으신가요?</label>
+        <div class="radio-group" id="recommendRadio">
+          <div class="radio-chip" data-val="있음" onclick="selectRadio(this,'recommendRadio'); toggleRecommendInput(true)">✅ 있다</div>
+          <div class="radio-chip" data-val="없음" onclick="selectRadio(this,'recommendRadio'); toggleRecommendInput(false)">➖ 없다</div>
+        </div>
+        <div class="err-msg" id="err-recommend">선택해 주세요.</div>
+        <div id="recommendInputWrap" style="display:none; margin-top:10px;">
+          <input type="text" id="recommendVendor" placeholder="추천 업체명을 입력해 주세요 (예: ○○화원)">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">추가 의견 (선택)</label>
+        <textarea id="opinion" placeholder="기타 건의사항, 개선 요청 등 자유롭게 기재해 주세요."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goStep(3)">← 이전</button>
+        <button class="btn btn-primary" onclick="submitForm()">제출하기 ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COMPLETE ── -->
+  <div class="step" id="stepComplete">
+    <div class="complete-wrap">
+      <div class="complete-icon">✅</div>
+      <div class="complete-title">평가가 완료되었습니다!</div>
+      <div class="complete-desc">소중한 의견 감사합니다.<br>제출하신 평가는 <strong>내년도 연간 계약 및 입찰 검토</strong>에 적극 반영됩니다.</div>
+      <div class="result-box" id="resultSummary"></div>
+      <div class="btn-row" style="justify-content:center; margin-top:28px;">
+        <button class="btn btn-secondary" onclick="resetForm()">새로 작성하기</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ 인쇄 / 저장</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+const VENDORS = {
+  1: '행운화원',
+  2: '애드꽃방',
+  3: '베로니카화원',
+  4: '에이스플라워',
+  5: '대명꽃농원조경',
+};
+const VENDOR_EMOJIS = {
+  1: '🌸', 2: '🌺', 3: '🌷', 4: '🌻', 5: '🌼'
+};
+
+// ── 테마 토글 ──
+const html = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+let darkMode = false;
+themeBtn.addEventListener('click', () => {
+  darkMode = !darkMode;
+  html.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+  themeBtn.innerHTML = darkMode
+    ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`
+    : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+});
+
+// ── 체크박스 업체 선택 ──
+document.querySelectorAll('.company-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const checkbox = item.querySelector('input[type="checkbox"]');
+    const selected = document.querySelectorAll('.company-item.selected');
+    if (!item.classList.contains('selected') && selected.length >= 3) {
+      alert('최대 3개까지만 선택 가능합니다.');
+      return;
+    }
+    checkbox.checked = !checkbox.checked;
+    item.classList.toggle('selected', checkbox.checked);
+  });
+});
+
+// ── 라디오 칩 ──
+function selectRadio(el, groupId) {
+  document.querySelectorAll('#' + groupId + ' .radio-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ── 별점 ──
+function setupStars(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const stars = container.querySelectorAll('.star');
+  const labelEl = container.nextElementSibling;
+  const labels = ['', '매우 불만족', '불만족', '보통', '만족', '매우 만족'];
+  stars.forEach((star, idx) => {
+    star.addEventListener('click', () => {
+      const val = idx + 1;
+      stars.forEach((s, i) => s.classList.toggle('active', i < val));
+      container.dataset.rating = val;
+      if (labelEl && labelEl.classList.contains('star-label')) labelEl.textContent = labels[val];
+    });
+    star.addEventListener('mouseover', () => {
+      stars.forEach((s, i) => s.classList.toggle('active', i <= idx));
+    });
+    star.addEventListener('mouseout', () => {
+      const cur = parseInt(container.dataset.rating || 0);
+      stars.forEach((s, i) => s.classList.toggle('active', i < cur));
+    });
+  });
+}
+
+// ── 사고건수 카운터 ──
+function setupCounter(id) {
+  const wrap = document.getElementById('counter-wrap-' + id);
+  if (!wrap) return;
+  let val = 0;
+  const display = wrap.querySelector('.counter-display');
+  wrap.querySelector('.counter-minus').addEventListener('click', () => {
+    if (val > 0) { val--; display.textContent = val; updateCounterColor(display, val); }
+  });
+  wrap.querySelector('.counter-plus').addEventListener('click', () => {
+    val++;
+    display.textContent = val;
+    updateCounterColor(display, val);
+  });
+}
+function updateCounterColor(el, val) {
+  el.style.color = val === 0 ? 'var(--color-text-muted)' : val <= 2 ? 'var(--color-warning)' : 'var(--color-error)';
+  el.style.fontWeight = val === 0 ? '400' : '700';
+}
+
+// ── 평가 블록 생성 ──
+function buildEvalBlocks() {
+  const selected = [...document.querySelectorAll('.company-item.selected')].map(el => el.dataset.id);
+  const evalDiv = document.getElementById('evalBlocks');
+  evalDiv.innerHTML = '';
+
+  selected.forEach((id, idx) => {
+    const name = VENDORS[id];
+    const emoji = VENDOR_EMOJIS[id];
+    evalDiv.innerHTML += `
+    <div class="vendor-eval-block" id="eval-vendor-${id}">
+      <div class="vendor-eval-title">
+        ${emoji} ${name}
+        <span class="badge">업체 ${idx + 1}</span>
+      </div>
+
+      <!-- 품질 -->
+      <div class="eval-category">
+        <div class="eval-cat-label">🌿 품질</div>
+        <div class="eval-items">
+          <div class="field-group">
+            <label class="field-label">① 꽃의 신선도</label>
+            <div class="star-row" id="stars-fresh-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-fresh-${id}">평가를 선택해 주세요.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">② 전체적인 디자인</label>
+            <div class="star-row" id="stars-design-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-design-${id}">평가를 선택해 주세요.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">③ 부자재 품질</label>
+            <div class="star-row" id="stars-material-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-material-${id}">평가를 선택해 주세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 배송 -->
+      <div class="eval-category">
+        <div class="eval-cat-label">🚚 배송</div>
+        <div class="eval-items">
+          <div class="field-group">
+            <label class="field-label">④ 시간 정확도</label>
+            <div class="star-row" id="stars-time-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-time-${id}">평가를 선택해 주세요.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">⑤ 장소 정확도</label>
+            <div class="star-row" id="stars-place-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-place-${id}">평가를 선택해 주세요.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">⑥ 배송 상태 유지</label>
+            <div class="star-row" id="stars-condition-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-condition-${id}">평가를 선택해 주세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 서비스 -->
+      <div class="eval-category">
+        <div class="eval-cat-label">💬 서비스</div>
+        <div class="eval-items">
+          <div class="field-group">
+            <label class="field-label">⑦ 판매자의 친절도</label>
+            <div class="star-row" id="stars-kind-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-kind-${id}">평가를 선택해 주세요.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">⑧ 문제 발생 대응 속도</label>
+            <div class="star-row" id="stars-response-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-response-${id}">평가를 선택해 주세요.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">⑨ 문제 해결 능력</label>
+            <div class="star-row" id="stars-resolve-${id}" data-rating="0">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="star-label">별점을 클릭하세요</div>
+            <div class="err-msg" id="err-resolve-${id}">평가를 선택해 주세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 사고건수 -->
+      <div class="eval-category">
+        <div class="eval-cat-label">⚠️ 사고 건수</div>
+        <div class="eval-items">
+          <div class="field-group">
+            <label class="field-label">발주 누락 · 오배송 등 사고 발생 건수 (연간)</label>
+            <div class="counter-wrap" id="counter-wrap-${id}">
+              <button class="counter-btn counter-minus" type="button">−</button>
+              <span class="counter-display" style="color:var(--color-text-muted)">0</span>
+              <span class="counter-unit">건</span>
+              <button class="counter-btn counter-plus" type="button">+</button>
+            </div>
+            <div class="counter-hint">0건이면 사고 없음. 건수가 많을수록 주황→빨간색으로 표시됩니다.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">사고 내용 메모 (선택)</label>
+            <textarea id="incident-${id}" placeholder="예: 3월 발주 누락 1건, 5월 오배송 1건 등"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top:4px;">
+        <label class="field-label">업체 관련 기타 의견 (선택)</label>
+        <textarea id="comment-${id}" placeholder="개선 요청, 불만사항, 칭찬 등 자유롭게 작성해 주세요."></textarea>
+      </div>
+    </div>`;
+  });
+
+  // 이벤트 초기화
+  selected.forEach(id => {
+    ['fresh','design','material','time','place','condition','kind','response','resolve'].forEach(cat => {
+      setupStars(`stars-${cat}-${id}`);
+    });
+    setupCounter(id);
+  });
+}
+
+// ── 유효성 ──
+function showErr(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('show', show);
+}
+
+function validateStep1() {
+  const company = document.getElementById('company').value.trim();
+  const dept = document.getElementById('dept').value.trim();
+  const name = document.getElementById('name').value.trim();
+  showErr('err-company', !company);
+  showErr('err-dept', !dept);
+  showErr('err-name', !name);
+  return !!(company && dept && name);
+}
+
+function validateStep2() {
+  const selected = document.querySelectorAll('.company-item.selected');
+  showErr('err-vendor', selected.length === 0);
+  return selected.length > 0;
+}
+
+function validateStep3() {
+  let ok = true;
+  const cats = ['fresh','design','material','time','place','condition','kind','response','resolve'];
+  const selected = [...document.querySelectorAll('.company-item.selected')].map(el => el.dataset.id);
+  selected.forEach(id => {
+    cats.forEach(cat => {
+      const rating = parseInt(document.getElementById(`stars-${cat}-${id}`)?.dataset.rating || 0);
+      showErr(`err-${cat}-${id}`, rating === 0);
+      if (rating === 0) ok = false;
+    });
+  });
+  return ok;
+}
+
+function validateStep4() {
+  let ok = true;
+  const qc = document.querySelector('#qualityCompareRadio .radio-chip.selected');
+  const bid = document.querySelector('#bidRadio .radio-chip.selected');
+  const price = document.querySelector('#priceRadio .radio-chip.selected');
+  const recommend = document.querySelector('#recommendRadio .radio-chip.selected');
+  showErr('err-qualityCompare', !qc);
+  showErr('err-bid', !bid);
+  showErr('err-price', !price);
+  showErr('err-recommend', !recommend);
+  if (!qc || !bid || !price || !recommend) ok = false;
+  return ok;
+}
+
+function toggleRecommendInput(show) {
+  const wrap = document.getElementById('recommendInputWrap');
+  if (wrap) wrap.style.display = show ? 'block' : 'none';
+  if (!show) { const inp = document.getElementById('recommendVendor'); if(inp) inp.value = ''; }
+}
+
+// ── 단계 이동 ──
+let currentStep = 1;
+function updateProgress(step) {
+  const pct = step === 'complete' ? 100 : Math.round((step / 4) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function goStep(next) {
+  if (next === 2 && !validateStep1()) return;
+  if (next === 3 && !validateStep2()) return;
+  if (next === 4 && !validateStep3()) { alert('누락된 평가 항목이 있습니다. 확인해 주세요.'); return; }
+
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  if (next === 3) buildEvalBlocks();
+
+  const el = document.getElementById('step' + next);
+  if (el) el.classList.add('active');
+  currentStep = next;
+  updateProgress(next);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── 제출 ──
+function submitForm() {
+  if (!validateStep4()) return;
+
+  const selected = [...document.querySelectorAll('.company-item.selected')].map(el => el.dataset.id);
+  const company = document.getElementById('company').value.trim();
+  const dept = document.getElementById('dept').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const cats = ['fresh','design','material','time','place','condition','kind','response','resolve'];
+  const catNames = ['꽃의 신선도','전체적인 디자인','부자재 품질','시간 정확도','장소 정확도','배송 상태 유지','판매자 친절도','문제 대응 속도','문제 해결 능력'];
+
+  let summary = `<strong>📋 제출 요약</strong><br><br>`;
+  summary += `<strong>소속:</strong> ${company} / ${dept} &nbsp;|&nbsp; <strong>담당자:</strong> ${name}<br><br>`;
+
+  selected.forEach((id) => {
+    const vname = VENDORS[id];
+    const emoji = VENDOR_EMOJIS[id];
+    const counterEl = document.querySelector(`#counter-wrap-${id} .counter-display`);
+    const incidentCount = counterEl ? counterEl.textContent : '0';
+    const incident = document.getElementById(`incident-${id}`)?.value.trim() || '';
+    const comment = document.getElementById(`comment-${id}`)?.value.trim() || '';
+    summary += `<strong>${emoji} ${vname}</strong><br>`;
+    cats.forEach((cat, i) => {
+      const r = document.getElementById(`stars-${cat}-${id}`)?.dataset.rating || '-';
+      summary += `${catNames[i]}: ${'★'.repeat(r)}${'☆'.repeat(5-r)} &nbsp;`;
+      if ((i + 1) % 3 === 0) summary += '<br>';
+    });
+    summary += `사고건수: <strong>${incidentCount}건</strong>${incident ? ' (' + incident + ')' : ''}<br>`;
+    if (comment) summary += `의견: ${comment}<br>`;
+    summary += '<br>';
+  });
+
+  const qc = document.querySelector('#qualityCompareRadio .radio-chip.selected')?.dataset.val || '-';
+  const bid = document.querySelector('#bidRadio .radio-chip.selected')?.dataset.val || '-';
+  const price = document.querySelector('#priceRadio .radio-chip.selected')?.dataset.val || '-';
+  const recommend = document.querySelector('#recommendRadio .radio-chip.selected')?.dataset.val || '-';
+  const recommendVendor = document.getElementById('recommendVendor')?.value.trim() || '';
+  const opinion = document.getElementById('opinion').value.trim() || '없음';
+  summary += `<strong>📅 운영 방향</strong><br>`;
+  summary += `타사 대비 품질: ${qc} / 신규입찰 필요성: ${bid} / 단가 적정성: ${price}<br>`;
+  summary += `추천 업체: ${recommend}${recommendVendor ? ' (' + recommendVendor + ')' : ''}<br>`;
+  summary += `<strong>추가의견:</strong> ${opinion}`;
+
+  // ── Google Sheets 전송 ──
+  const SCRIPT_URL = 'YOUR_SCRIPT_URL_HERE'; // ← Apps Script 배포 URL 입력
+
+  const selected2 = [...document.querySelectorAll('.company-item.selected')].map(el => el.dataset.id);
+  const cats2 = ['fresh','design','material','time','place','condition','kind','response','resolve'];
+  const catNames2 = ['꽃신선도','디자인','부자재품질','시간정확도','장소정확도','배송상태유지','친절도','대응속도','해결능력'];
+
+  const payload = {
+    제출일시: new Date().toLocaleString('ko-KR'),
+    계열사명: document.getElementById('company').value.trim(),
+    부서명: document.getElementById('dept').value.trim(),
+    담당자: document.getElementById('name').value.trim(),
+    선택업체수: selected2.length,
+  };
+
+  selected2.forEach((id, idx) => {
+    const prefix = `업체${idx+1}_`;
+    payload[prefix + '명'] = VENDORS[id];
+    cats2.forEach((cat, ci) => {
+      payload[prefix + catNames2[ci]] = document.getElementById(`stars-${cat}-${id}`)?.dataset.rating || '0';
+    });
+    const counterEl = document.querySelector(`#counter-wrap-${id} .counter-display`);
+    payload[prefix + '사고건수'] = counterEl ? counterEl.textContent : '0';
+    payload[prefix + '사고내용'] = document.getElementById(`incident-${id}`)?.value.trim() || '';
+    payload[prefix + '기타의견'] = document.getElementById(`comment-${id}`)?.value.trim() || '';
+  });
+
+  payload['타사대비품질'] = document.querySelector('#qualityCompareRadio .radio-chip.selected')?.dataset.val || '';
+  payload['신규입찰필요성'] = document.querySelector('#bidRadio .radio-chip.selected')?.dataset.val || '';
+  payload['단가적정성'] = document.querySelector('#priceRadio .radio-chip.selected')?.dataset.val || '';
+  payload['추천업체유무'] = document.querySelector('#recommendRadio .radio-chip.selected')?.dataset.val || '';
+  payload['추천업체명'] = document.getElementById('recommendVendor')?.value.trim() || '';
+  payload['추가의견'] = document.getElementById('opinion').value.trim() || '';
+
+  if (SCRIPT_URL !== 'YOUR_SCRIPT_URL_HERE') {
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(err => console.warn('전송 오류:', err));
+  }
+
+  document.getElementById('resultSummary').innerHTML = summary;
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('stepComplete').classList.add('active');
+  updateProgress('complete');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── 초기화 ──
+function resetForm() {
+  document.querySelectorAll('.company-item').forEach(el => {
+    el.classList.remove('selected');
+    el.querySelector('input').checked = false;
+  });
+  document.getElementById('company').value = '';
+  ['dept','name','opinion'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step1').classList.add('active');
+  updateProgress(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
